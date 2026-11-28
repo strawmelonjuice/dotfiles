@@ -57,7 +57,7 @@
       };
 
       settings = {
-        preferredSeeds = (import ../../other/radicle-nodes.nix).all;
+        preferredSeeds = (import ../../../other/radicle-nodes.nix).all;
         node = {
           alias = "strawmelonjuice";
           follow = [
@@ -241,7 +241,8 @@
       enable = true;
       webserver = "caddy";
       package = pkgs.nextcloud35;
-      imaginary.enable = true;
+      # I don't know if this is worth it....
+      imaginary.enable = false;
       home = "/var/lib/nextcloud";
       datadir = "/var/lib/nextcloud";
       # datadir = "/cubchoo/nextcloud";
@@ -286,7 +287,8 @@
 
     # Music!
     navidrome = {
-      enable = true;
+      # Until my plugins build again
+      enable = false;
       settings = {
         Scanner.Schedule = "@every 12h";
         Scanner.PurgeMissing = "full";
