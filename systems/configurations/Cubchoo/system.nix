@@ -158,5 +158,96 @@
   # Set a password on the image generated with `nix build .#nixosConfigurations.Cubchoo.config.system.build.sdImage`.
   sdImage.compressImage = false;
 
+
+  # Backups
+  systemd.services.services-backups = {
+    description = "Backups";
+    after = [ "network-online.target" "tailscaled.service" "postgresql.service" ];
+    wants = [ "network-online.target" ];
+    confinement.enable = lib.mkForce false;
+    serviceConfig = {
+      Type = "oneshot";
+      User = "root";
+      MemoryHigh = "4G";
+      MemoryMax = "6G";
+      ProtectHome = lib.mkForce false;
+      ExecStart = pkgs.writeShellScript "backups" ''
+        set -euo pipefail
+  
+        echo "Dumping PostgreSQL databases..."
+        mkdir -p /cubchoo/database-dump
+        ${pkgs.postgresql}/bin/pg_dumpall -U postgres > /cubchoo/database-dump/all-databases.sql.tmp
+        mv /cubchoo/database-dump/all-databases.sql.tmp /cubchoo/database-dump/all-databases.sql
+  
+        echo "Streaming deduplicated snapshot to Frigometri over Tailscale..."
+        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo -p /home/mar/resticpassword backup \
+          "/cubchoo" \
+          "/home/mar/.dotfiles" \
+          "/var/lib/nextcloud/config" \
+          "/var/lib/nextcloud/store-apps" \
+          -e "/cubchoo/nextcloud/data/*/files/Music/" \
+          -e "/cubchoo/music/"
+  
+        echo "Pruning old snapshots..."
+        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo -p /home/mar/resticpassword forget --keep-daily 7 --keep-weekly 4 --prune
+  
+        transcode_tree() {
+          local src_root="$1"
+          local dst_root="$2"
+  
+          [ -d "$src_root" ] || return 0
+  
+          find "$src_root" -type f | while IFS= read -r src_file; do
+            local rel_path="''${src_file#"$src_root"/}"
+            local rel_dir
+            rel_dir="$(dirname "$rel_path")"
+            local base_name
+            base_name="$(basename "$src_file")"
+            local ext="''${base_name##*.}"
+            local stem="''${base_name%.*}"
+            local ext_lower="''${ext,,}"
+  
+            mkdir -p "$dst_root/$rel_dir"
+  
+            if [ "$ext_lower" = "flac" ]; then
+              ${pkgs.rsync}/bin/rsync -hrvPt --update --size-only "$src_file" "$dst_root/$rel_dir/"
+            else
+              local target_flac="$dst_root/$rel_dir/$stem.flac"
+              # Only re-encode if target FLAC does not exist or source file is newer
+              if [ ! -e "$target_flac" ] || [ "$src_file" -nt "$target_flac" ]; then
+                echo "Transcoding to FLAC: $rel_path"
+                ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp"
+                mv "$target_flac.tmp" "$target_flac"
+              fi
+            fi
+          done
+        }
+  
+        echo "Collecting and transcoding music"
+        mkdir -p /cubchoo/music/mar /cubchoo/music/lily
+        transcode_tree "/cubchoo/nextcloud/data/mar/files/Music" "/cubchoo/music/mar"
+        transcode_tree "/cubchoo/nextcloud/data/Lily/files/Music" "/cubchoo/music/lily"
+  
+        chmod -R u+rwX,go+rX /cubchoo/music/
+  
+        echo "Uploading FLAC music to Frigometri..."
+        ${pkgs.rsync}/bin/rsync --bwlimit=400 -hrvPt --update --size-only \
+          --include='*/' \
+          --include='*.flac' \
+          --exclude='*' \
+          /cubchoo/music/ frigometri::music/
+      '';
+    };
+  };
+
+systemd.timers.services-backups = {
+  wantedBy = [ "timers.target" ];
+  timerConfig = {
+    OnCalendar = "*-*-* 23:30:00";
+    Persistent = true;
+  };
+};
+
+  
   system.stateVersion = "26.05";
 }
