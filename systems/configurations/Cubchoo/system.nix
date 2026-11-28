@@ -12,45 +12,6 @@
     inputs.nixos-hardware.nixosModules.raspberry-pi-5
   ];
 
-  nixpkgs = {
-    overlays = [
-      (final: prev: {
-        inherit (prev.lixPackageSets.stable)
-          nixpkgs-review
-          nix-eval-jobs
-          nix-fast-build
-          colmena
-          ;
-      })
-    ];
-    config = {
-      permittedInsecurePackages = [
-        "radicle-node-1.10.3"
-      ];
-      allowUnsupportedSystem = true;
-      allowUnfree = true;
-      packageOverrides = pkgs: {
-        stable = import <nixpkgs-stable> {
-          config = config.nixpkgs.config;
-        };
-      };
-    };
-  };
-  nix = {
-    package = lib.mkForce pkgs.lixPackageSets.stable.lix;
-    gc = {
-      automatic = true;
-      dates = "daily";
-      options = "--delete-older-than 7d";
-    };
-    settings.auto-optimise-store = true;
-
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
-
   networking.hostName = "Cubchoo";
   networking.networkmanager.wifi.powersave = false;
   networking.networkmanager.enable = true;
