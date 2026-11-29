@@ -28,7 +28,7 @@
       url = "https://grafana.peoni.es/remote-write";
       basic_auth = {
         username = "push";
-        password_file = "/run/secrets/grafana-push-token";
+        password_file = "/var/grafana-push-token";
       };
     }];
   };
