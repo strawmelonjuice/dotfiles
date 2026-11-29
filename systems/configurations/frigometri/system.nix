@@ -2,6 +2,7 @@
   config,
   modulesPath,
   pkgs,
+  lib,
   ...
 }:
 {
@@ -16,6 +17,7 @@
     ];
     sandbox = false;
   };
+  programs.mosh.enable = true;
   networking.firewall.enable = false;
   proxmoxLXC = {
     manageNetwork = false;
@@ -33,6 +35,7 @@
       defaultNetwork.settings.dns_enabled = true;
     };
   };
+
   services.rsyncd = {
     enable = true;
     settings = {
@@ -262,4 +265,35 @@
       # noPass = true;
     }
   ];
+
+  # Autobuilding cubchoo
+  systemd.services.services-backups = {
+    description = "Backups";
+    after = [
+      "network-online.target"
+      "tailscaled.service"
+      "postgresql.service"
+    ];
+    wants = [ "network-online.target" ];
+    confinement.enable = lib.mkForce false;
+    serviceConfig = {
+      Type = "oneshot";
+      User = "root";
+      ProtectHome = lib.mkForce false;
+      ExecStart = pkgs.writeShellScript "rebuild-cubchoo" ''
+        set -euo pipefail
+        nixos-rebuild switch --target-host root@cubchoo --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#Cubchoo"
+        nixos-rebuild switch --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#frigometri"
+      '';
+    };
+  };
+
+  systemd.timers.services-backups = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 23:30:00";
+      Persistent = true;
+    };
+  };
+
 }
