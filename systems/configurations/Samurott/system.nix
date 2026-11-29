@@ -14,6 +14,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/kde.nix
+    ../../modules/gpg-agent.nix
   ];
 
   # Use latest kernel.

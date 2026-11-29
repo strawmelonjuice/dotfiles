@@ -14,6 +14,7 @@
     ./hardware-configuration.nix
     ../../modules/gnome.nix
     ../../modules/niri.nix
+    ../../modules/gpg-agent.nix
   ];
   boot.extraModulePackages = [
     # Currently marked as broken so I guess no wifi for me then
