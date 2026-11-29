@@ -57,7 +57,7 @@
       };
 
       settings = {
-        preferredSeeds = (import ../../other/radicle-nodes.nix).all;
+        preferredSeeds = (import ../../../other/radicle-nodes.nix).all;
         node = {
           alias = "strawmelonjuice";
           follow = [
@@ -241,7 +241,8 @@
       enable = true;
       webserver = "caddy";
       package = pkgs.nextcloud35;
-      imaginary.enable = true;
+      # I don't know if this is worth it....
+      imaginary.enable = false;
       home = "/var/lib/nextcloud";
       datadir = "/var/lib/nextcloud";
       # datadir = "/cubchoo/nextcloud";
@@ -286,7 +287,8 @@
 
     # Music!
     navidrome = {
-      enable = true;
+      # Until my plugins build again
+      enable = false;
       settings = {
         Scanner.Schedule = "@every 12h";
         Scanner.PurgeMissing = "full";
@@ -349,50 +351,6 @@
   systemd.services.forgejo.serviceConfig = {
     # Unset me to generate a new (and erroringly read-only) config ini
     ExecStartPre = lib.mkForce [ "" ];
-  };
-  # Backups
-  systemd.services.services-backups = {
-    description = "Backups";
-    confinement.enable = lib.mkForce false;
-    serviceConfig = {
-      Type = "oneshot";
-      User = "root";
-      MemoryHigh = "4G";
-      MemoryMax = "6G";
-      ProtectHome = lib.mkForce false;
-      ExecStart = pkgs.writeShellScript "backups" ''
-        echo "Streaming deduplicated snapshot to Frigometri..."
-        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo -p /home/mar/resticpassword backup \
-          "/cubchoo" \
-          "/home/mar/.dotfiles" \
-          "/var/lib/postgresql" \
-          "/var/lib/nextcloud/config" \
-          "/var/lib/nextcloud/store-apps" \
-          -e "/cubchoo/nextcloud/data/*/files/Music/" \
-          -e "/cubchoo/music/"
-        echo "Pruning old snapshots..."
-        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo -p /home/mar/resticpassword forget --keep-daily 7 --keep-weekly 4 --prune 
-
-        echo "Collecting music"
-        mkdir -p /cubchoo/music/mar
-        mkdir -p /cubchoo/music/lily
-
-        ${pkgs.rsync}/bin/rsync -hrvPt --update --size-only /cubchoo/nextcloud/data/mar/files/Music/* /cubchoo/music/mar/
-        ${pkgs.rsync}/bin/rsync -hrvPt --update --size-only /cubchoo/nextcloud/data/Lily/files/Music/* /cubchoo/music/lily/
-
-        chmod a+rwx -R /cubchoo/music/
-
-        echo "Uploading new music to Frigometri..."
-        ${pkgs.rsync}/bin/rsync --bwlimit=400 -hrvPt --update --size-only /cubchoo/music/ frigometri::music/
-      '';
-    };
-  };
-  systemd.timers.services-backups = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "*-*-* 23:30:00";
-      Persistent = true;
-    };
   };
   systemd.services.navidrome = {
     confinement.enable = lib.mkForce false;

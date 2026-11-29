@@ -112,7 +112,9 @@
             };
             settings.auto-optimise-store = true;
           };
-          boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+          boot.binfmt.emulatedSystems = nixpkgs.lib.optionals (
+            pkgs.stdenv.hostPlatform.system != "aarch64-linux"
+          ) [ "aarch64-linux" ];
           environment = {
             systemPackages = with pkgs; [
               jj
@@ -151,10 +153,6 @@
                 pinentry-qt
                 polkit_gnome
 
-                obsidian
-                moonlight-qt
-                yubioath-flutter
-                vlc
               ];
             };
           };
