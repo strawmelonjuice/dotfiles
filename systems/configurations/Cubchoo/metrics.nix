@@ -10,6 +10,7 @@
 
   services.prometheus = {
     enable = true;
+    checkConfig = "syntax-only";
     listenAddress = "127.0.0.1";
     port = 9090;
     retentionTime = "15d";
