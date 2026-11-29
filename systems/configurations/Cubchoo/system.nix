@@ -102,7 +102,7 @@
   sdImage.compressImage = false;
 
   # Backups
-  systemd.services.services-backups = {
+  systemd.services.backups = {
     description = "Backups";
     after = [
       "network-online.target"
@@ -186,7 +186,7 @@
     };
   };
 
-  systemd.timers.services-backups = {
+  systemd.timers.backups = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
       OnCalendar = "*-*-* 23:30:00";

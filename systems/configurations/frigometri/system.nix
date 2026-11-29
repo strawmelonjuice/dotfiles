@@ -267,8 +267,8 @@
   ];
 
   # Autobuilding cubchoo
-  systemd.services.services-backups = {
-    description = "Backups";
+  systemd.services.autorebuilder = {
+    description = "Auto rebuilds servers";
     after = [
       "network-online.target"
       "tailscaled.service"
@@ -288,11 +288,11 @@
     };
   };
 
-  systemd.timers.services-backups = {
+  systemd.timers.autorebuilder = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "*-*-* 23:30:00";
-      Persistent = true;
+      OnBootSec = "15min";
+      OnUnitActiveSec = "3d";
     };
   };
 
