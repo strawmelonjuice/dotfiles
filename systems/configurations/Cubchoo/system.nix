@@ -207,7 +207,7 @@
   systemd.timers.backups = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "*-*-* 23:30:00";
+      OnCalendar = "*-*-* 7:30:00";
       Persistent = true;
     };
   };
