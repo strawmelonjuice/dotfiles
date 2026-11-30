@@ -140,6 +140,8 @@
                 		  -e "/cubchoo/music/"
                           -e "/cubchoo/.Trash-*/"
                           -e "*.part"
+                          -e "/cubchoo/nextcloud/data/*/files_versions/Music/"
+                          -e "/cubchoo/nextcloud/data/*/files_trashbin/"
                         )
 
                         ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword --verbose=2 \
