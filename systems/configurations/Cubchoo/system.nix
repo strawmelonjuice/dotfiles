@@ -140,17 +140,17 @@
                 		-e "/cubchoo/music/"
                         )
 
-                        ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword \
+                        ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword --verbose=2 \
                         backup "''${restic_common[@]}" "''${restic_excludes[@]}"
 
-                        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo \
+                        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups --verbose=2 \
                         -p /home/mar/resticpassword \
                         backup "''${restic_common[@]}" "''${restic_excludes[@]}"
                         
 
                         echo "Pruning old snapshots..."
                         ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword forget --keep-daily 14 --prune
-        		${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups-cubchoo -p /home/mar/resticpassword forget --keep-weekly 4 --keep-daily 2 --prune
+        		        ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups -p /home/mar/resticpassword forget --keep-weekly 4 --keep-daily 2 --prune
 
 
                         transcode_tree() {
