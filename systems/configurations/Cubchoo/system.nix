@@ -128,16 +128,18 @@
 
                         echo "Creating deduplicated snapshots..."
                         restic_common=(
-                		"/cubchoo"
-                		"/home/mar/.dotfiles"
-                		"/var/lib/nextcloud/config"
-                		"/var/lib/nextcloud/store-apps"
+                		  "/cubchoo"
+                		  "/home/mar/.dotfiles"
+                		  "/var/lib/nextcloud/config"
+                		  "/var/lib/nextcloud/store-apps"
                         )
 
                         restic_excludes=(
-                		-e "/cubchoo/backups"
-                		-e "/cubchoo/nextcloud/data/*/files/Music/"
-                		-e "/cubchoo/music/"
+                		  -e "/cubchoo/backups"
+                		  -e "/cubchoo/nextcloud/data/*/files/Music/"
+                		  -e "/cubchoo/music/"
+                          -e "/cubchoo/.Trash-*/"
+                          -e "*.part"
                         )
 
                         ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword --verbose=2 \
