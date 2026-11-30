@@ -213,6 +213,10 @@
         user = "forgejo";
       };
       settings = {
+        ui = {
+          DEFAULT_THEME = "puppy";
+          THEMES = "forgejo-auto,forgejo-light,forgejo-dark,puppy";
+        };
         repository = {
           ROOT = lib.mkForce "/cubchoo/forgejo/git/repositories";
         };
@@ -346,6 +350,16 @@
       };
     };
   };
+
+  # Expose only the two theme assets, without replacing Forgejo's writable
+  # custom directory (which also contains its configuration and secrets).
+  systemd.tmpfiles.rules = [
+    "d /cubchoo/forgejo/custom/public 0755 forgejo forgejo - -"
+    "d /cubchoo/forgejo/custom/public/assets 0755 forgejo forgejo - -"
+    "d /cubchoo/forgejo/custom/public/assets/css 0755 forgejo forgejo - -"
+    "L+ /cubchoo/forgejo/custom/public/assets/css/theme-puppy.css - - - - ${./services/forge-theme/theme-puppy.css}"
+    "L+ /cubchoo/forgejo/custom/public/assets/css/comic-mono.woff2 - - - - ${./services/forge-theme/comic-mono.woff2}"
+  ];
 
   # Forgejo
   systemd.services.forgejo.serviceConfig = {

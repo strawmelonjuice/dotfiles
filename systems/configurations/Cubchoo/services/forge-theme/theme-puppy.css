@@ -1,0 +1,81 @@
+/* PuppyID-inspired Forgejo theme. Start with Forgejo's own light theme so
+   syntax highlighting and future upstream variables retain their defaults. */
+@import url('/assets/css/theme-forgejo-light.css');
+
+@font-face {
+  font-family: 'Comic Mono';
+  src: url('/assets/css/comic-mono.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --color-primary: #a50080;
+  --color-primary-contrast: #fff;
+  --color-primary-dark-1: #900070;
+  --color-primary-dark-2: #800063;
+  --color-primary-dark-3: #700056;
+  --color-primary-dark-4: #60004a;
+  --color-primary-light-1: #c00096;
+  --color-primary-light-2: #df00ad;
+  --color-primary-light-3: #ff33cc;
+  --color-primary-light-4: #ff80df;
+  --color-primary-light-5: #ffb3eb;
+  --color-primary-light-6: #ffe0f7;
+  --color-primary-light-7: #fff2fc;
+  --color-primary-alpha-10: #a5008019;
+  --color-primary-alpha-20: #a5008033;
+  --color-primary-alpha-30: #a500804d;
+  --color-body: #f2e6ff;
+  --color-box-header: #ead4ff;
+  --color-box-body: #fff;
+  --color-box-body-highlight: #f9f2ff;
+  --color-text-dark: #260073;
+  --color-text: #330099;
+  --color-text-light: #4d008f;
+  --color-text-light-1: #5b0099;
+  --color-text-light-2: #6500a3;
+  --color-text-light-3: #7000a8;
+  --color-footer: #ead4ff;
+  --color-header-wrapper: #ead4ff;
+  --color-menu: #f9f2ff;
+  --color-card: #fff;
+  --color-input-text: #330099;
+  --color-input-background: #fff;
+  --color-input-border: #b366ff;
+  --color-input-border-hover: #8000cc;
+  --color-hover: #ead4ff;
+  --color-active: #e0c2ff;
+  --color-button: #f4e5ff;
+  --color-secondary-bg: #f9f2ff;
+  --color-code-bg: #fff;
+  --color-markup-code-block: #f9f2ff;
+  --color-markup-code-inline: #ead4ff;
+  --color-light-border: #b366ff;
+  --color-accent: #ff33cc;
+}
+
+body, button, input, select, textarea {
+  font-family: 'Comic Mono', 'Comic Sans MS', monospace;
+}
+.ui.card, .ui.cards > .card, .ui.segment, .ui.table, .ui.message,
+.repository .file-list, .repository .file-header {
+  border-radius: 14px;
+  border-color: #b366ff;
+}
+.ui.button, .ui.input input, .ui.form input, .ui.form textarea,
+.ui.dropdown, .ui.label {
+  border-radius: 10px;
+}
+.ui.primary.button {
+  background: #ff33cc;
+  color: #330066;
+  border: 2px solid #b30089;
+}
+.ui.primary.button:hover, .ui.primary.button:focus-visible {
+  background: #ff80df;
+  color: #330066;
+}
+:focus-visible { outline: 3px solid #ff33cc; outline-offset: 2px; }
