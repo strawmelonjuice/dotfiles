@@ -145,9 +145,11 @@
                           -e "/cubchoo/nextcloud/data/appdata_*/preview/"
                         )
 
+                        echo "Creating local snapshots..."
                         ${pkgs.restic}/bin/restic -r /cubchoo/backups -p /home/mar/resticpassword --verbose=2 \
                         backup "''${restic_common[@]}" "''${restic_excludes[@]}"
 
+                        echo "Creating remote snapshots..."
                         ${pkgs.restic}/bin/restic -r sftp:mar@frigometri:/home/mar/backups --verbose=2 \
                         -p /home/mar/resticpassword \
                         backup "''${restic_common[@]}" "''${restic_excludes[@]}"
