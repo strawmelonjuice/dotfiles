@@ -185,8 +185,8 @@
                         # Only re-encode if target FLAC does not exist or source file is newer
                         if [ ! -e "$target_flac" ] || [ "$src_file" -nt "$target_flac" ]; then
                         echo "Transcoding to FLAC: $rel_path"
-                        ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp"
-                        mv "$target_flac.tmp" "$target_flac"
+                        ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp.flac"
+                        mv "$target_flac.tmp.flac" "$target_flac"
                         fi
                         fi
                         done
