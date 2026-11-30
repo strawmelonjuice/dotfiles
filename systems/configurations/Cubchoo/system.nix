@@ -183,7 +183,7 @@
                 else
                 local target_flac="$dst_root/$rel_dir/$stem.flac"
                 # Only re-encode if target FLAC does not exist and if source isn't a stray albumart
-                if [ ! -e "$target_flac" ] && [ "$ext_lower" != "jpg" ]; then
+                if [ ! -e "$target_flac" ] && [ "$ext_lower" != "jpg" ] && [ "$ext_lower" != "lrc" ]; then
                 echo "Transcoding to FLAC: $rel_path"
                  ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp.flac"
                 mv "$target_flac.tmp.flac" "$target_flac"
