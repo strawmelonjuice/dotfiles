@@ -121,6 +121,7 @@
               # coreutils
               uutils-coreutils-noprefix
               git
+              restic
             ];
             shellInit = ''
               export GPG_TTY=$(tty)
