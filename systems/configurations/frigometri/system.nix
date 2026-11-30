@@ -272,8 +272,8 @@
       ProtectHome = lib.mkForce false;
       ExecStart = pkgs.writeShellScript "rebuild-cubchoo" ''
         set -euo pipefail
-        nixos-rebuild switch --target-host root@cubchoo --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#Cubchoo"
-        nixos-rebuild switch --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#frigometri"
+        /run/current-system/sw/bin/nixos-rebuild switch --target-host root@cubchoo --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#Cubchoo"
+        /run/current-system/sw/bin/nixos-rebuild switch --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#frigometri"
       '';
     };
   };
