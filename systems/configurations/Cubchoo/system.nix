@@ -129,7 +129,7 @@
                         echo "Creating deduplicated snapshots..."
                         restic_common=(
                 		  "/cubchoo"
-                		  "/home/mar/.dotfiles"
+                		  # "/home/mar/.dotfiles"
                 		  "/var/lib/nextcloud/config"
                 		  "/var/lib/nextcloud/store-apps"
                         )
