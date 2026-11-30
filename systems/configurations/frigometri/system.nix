@@ -23,6 +23,7 @@
     manageNetwork = false;
     privileged = false;
   };
+  boot.binfmt.emulatedSystems = lib.mkForce [ "aarch64-linux" ];
   virtualisation.containers.enable = true;
   virtualisation = {
     podman = {
