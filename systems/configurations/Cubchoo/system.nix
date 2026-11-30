@@ -179,20 +179,22 @@
                         mkdir -p "$dst_root/$rel_dir"
 
                         if [ "$ext_lower" = "flac" ]; then
-                        ${pkgs.rsync}/bin/rsync -hrvPt --update --size-only "$src_file" "$dst_root/$rel_dir/"
-                        else
-                        local target_flac="$dst_root/$rel_dir/$stem.flac"
-                        # Only re-encode if target FLAC does not exist or source file is newer
-                        if [ ! -e "$target_flac" ] || [ "$src_file" -nt "$target_flac" ]; then
-                        echo "Transcoding to FLAC: $rel_path"
-                        ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp.flac"
-                        mv "$target_flac.tmp.flac" "$target_flac"
-                        fi
-                        fi
-                        done
-                        }
+                ${pkgs.rsync}/bin/rsync -hrvPt --update --size-only "$src_file" "$dst_root/$rel_dir/"
+                else
+                local target_flac="$dst_root/$rel_dir/$stem.flac"
+                # Only re-encode if target FLAC does not exist and if source isn't a stray albumart
+                if [ ! -e "$target_flac" ] && [ "$ext_lower" != "jpg" ]; then
+                echo "Transcoding to FLAC: $rel_path"
+                 ${pkgs.ffmpeg}/bin/ffmpeg -nostdin -loglevel error -y -i "$src_file" -c:a flac "$target_flac.tmp.flac"
+                mv "$target_flac.tmp.flac" "$target_flac"
+        else
+                echo "$rel_path needs no transcode."
+                fi
+                fi
+                done
+                }
 
-                        echo "Collecting and transcoding music"
+                echo "Collecting and transcoding music"
                         mkdir -p /cubchoo/music/mar /cubchoo/music/lily
                         transcode_tree "/cubchoo/nextcloud/data/mar/files/Music" "/cubchoo/music/mar"
                         transcode_tree "/cubchoo/nextcloud/data/Lily/files/Music" "/cubchoo/music/lily"
