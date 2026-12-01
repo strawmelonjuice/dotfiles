@@ -81,6 +81,13 @@
             default = "block";
             scope = "followed";
           };
+          limits = {
+      routingMaxSize = 1000;
+      routingMaxAge = 604800; 
+      gossipMaxAge = 1209600; 
+      fetchConcurrency = 1;   
+      maxOpenFiles = 4096;
+    };
         };
         web = {
           description = "The fruitiest Radicle node";
@@ -379,6 +386,7 @@
   };
   systemd.services.radicle-node = {
     path = [ pkgs.openssh ];
+    wantedBy = lib.mkForce [ ];
     confinement.enable = lib.mkForce false;
     serviceConfig = {
       MemoryHigh = "600M";
