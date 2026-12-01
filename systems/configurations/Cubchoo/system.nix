@@ -49,6 +49,8 @@
         dtparam = [
           "audio=on"
           "i2c_arm=on"
+          # Keep the first fan stage running until 40 C after starting at 50 C.
+          "fan_temp0_hyst=10000"
         ];
         dtoverlay = [
           "vc4-kms-v3d"
