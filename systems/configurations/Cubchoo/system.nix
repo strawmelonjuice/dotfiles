@@ -123,6 +123,15 @@
       ExecStart = pkgs.writeShellScript "backups" ''
                         set -euo pipefail
 
+                        # Avoid competing for network bandwidth. Leave Radicle stopped;
+                        # Mar starts it again manually when needed.
+                        echo "Stopping radicle-node before backups (if running)..."
+                        ${pkgs.systemd}/bin/systemctl stop radicle-node.service
+                        if ${pkgs.systemd}/bin/systemctl is-active --quiet radicle-node.service; then
+                          echo "radicle-node is still active; refusing to start backups" >&2
+                          exit 1
+                        fi
+
                         echo "Dumping PostgreSQL databases..."
                         mkdir -p /cubchoo/database-dump
                         ${pkgs.postgresql}/bin/pg_dumpall -U postgres > /cubchoo/database-dump/all-databases.sql.tmp
