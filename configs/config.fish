@@ -88,14 +88,12 @@ function create-envrc
 end
 
 function rb
-    jj --repository "$HOME/.dotfiles" file track "$HOME/.dotfiles/."
-
     if test -f /etc/NIXOS
-        echo "-> nixos-rebuild switch --flake \"$HOME/.dotfiles#"(hostname)"\""
-        doas nixos-rebuild switch --flake "path:$HOME/.dotfiles#"(hostname)
+        echo "-> nixos-rebuild switch --flake \"git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#"(hostname)"\""
+        doas nixos-rebuild switch --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#"(hostname)
     else
-        echo "-> home-manager switch --flake \"$HOME/.dotfiles#"(hostname)"\""
-        nix run home-manager -- switch --flake "path:$HOME/.dotfiles#"(hostname)
+        echo "-> home-manager switch --flake \"git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#"(hostname)"\""
+        nix run home-manager -- switch --flake "git+https://forge.strawmelonjuice.nl/strawmelonjuice/dotfiles.git#"(hostname)
     end
 end
 
