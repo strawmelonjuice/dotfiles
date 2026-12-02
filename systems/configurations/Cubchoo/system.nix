@@ -123,6 +123,10 @@
       ExecStart = pkgs.writeShellScript "backups" ''
                         set -euo pipefail
 
+                        # Serialize with the proxy timer before stopping the node.
+                        exec 9>/run/lock/cubchoo-radicle-backup.lock
+                        ${pkgs.util-linux}/bin/flock -x 9
+
                         # Avoid competing for network bandwidth. Leave Radicle stopped;
                         # Mar starts it again manually when needed.
                         echo "Stopping radicle-node before backups (if running)..."
