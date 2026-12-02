@@ -134,7 +134,7 @@
           };
           services.tailscale.enable = true;
           users.users = {
-            lillian = {
+            puppy = {
               isNormalUser = true;
               description = "Lily";
               openssh.authorizedKeys.keys = [
@@ -182,7 +182,7 @@
               {
                 users = [
                   "mar"
-                  "lillian"
+                  "puppy"
                   "root"
                 ];
                 keepEnv = true;
