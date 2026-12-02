@@ -294,8 +294,7 @@
 
     # Music!
     navidrome = {
-      # Until my plugins build again
-      enable = false;
+      enable = true;
       settings = {
         Scanner.Schedule = "@every 12h";
         Scanner.PurgeMissing = "full";
@@ -316,12 +315,11 @@
         Jellyfin.AutoDiscovery = true;
       };
 
-      #these stopped working for me so I await more time to figure that out.
-      # plugins = with pkgs.navidromePlugins; [
-      #   apple-music
-      #   discord-rich-presence
-      #   listenbrainz-daily-playlist
-      # ];
+      withPlugins = plugins: with plugins; [
+        apple-music
+        discord-rich-presence
+        listenbrainz-daily-playlist
+      ];
     };
   };
   virtualisation.containers.enable = true;
