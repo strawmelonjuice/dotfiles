@@ -134,6 +134,13 @@
           };
           services.tailscale.enable = true;
           users.users = {
+            puppy = {
+              isNormalUser = true;
+              description = "Lily";
+              openssh.authorizedKeys.keys = [
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHLxF2wpGBH/E27mEWV4cR4MdyLGR0ft1Bgs2W2fFT/D cardno:24_246_504"
+              ];
+            };
             mar = {
               isNormalUser = true;
               description = "MLC Bloeiman";
@@ -175,6 +182,7 @@
               {
                 users = [
                   "mar"
+                  "puppy"
                   "root"
                 ];
                 keepEnv = true;
