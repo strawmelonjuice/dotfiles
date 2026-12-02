@@ -5,50 +5,16 @@
 # Include ./config_shared
 
 # Git forges ===============================================================================================
-
-# ----------- Forges hosted by me ----------
-
-Host forge.strawmelonjuice.nl
-  Port 443
-  User forgejo
-  IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main #Rather uncommon for me to have per-device keys nowadays, so why not just make it my residence key
-
-# ------ Forges hosted by Others --------
-
-Host knot.nuv.sh
-  Port 2222
-  User git
-  IdentityFile ~/.ssh/id_ed25519
 Host knot.ollie.earth
   Port 2222
-  User git
-  IdentityFile ~/.ssh/id_ed25519
-Host codeberg.org
-  User git
-  IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main
-Host github.com
-  User git
-  IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main
-
-
 
 
 # Servers ==================================================================================================
 
 Host tilde.town
     User strawmelonjuice
-    IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main
 
 # ---- Cubchoo
-Host strawmelonservices
+Host cubchoo
     HostName cubchoo.taild5b3d4.ts.net
         User root
-        Port 22
-        IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main
-Host strawmelonservices-temp
-    RequestTTY yes
-    RemoteCommand watch -n 1 "vcgencmd measure_temp && cat /sys/class/thermal/cooling_device0/cur_state"
-    HostName cubchoo.taild5b3d4.ts.net
-        User root
-        Port 22
-        IdentityFile ~/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_main
