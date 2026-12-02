@@ -156,6 +156,19 @@ function rad-mirror-cubchoo
 end
 
 
+function unlock-t5
+    doas systemd-cryptsetup attach t5_luks_mar /dev/disk/by-uuid/b12e4d32-831b-4ee6-8201-3c4348c81458 none fido2-device=auto
+    and doas mkdir -p /run/media/$USER/t5-mar
+    and doas mount /dev/mapper/t5_luks_mar /run/media/$USER/t5-mar
+    and echo "Mounted at /run/media/$USER/t5-mar"
+end
+
+function lock-t5
+    doas umount /run/media/$USER/t5-mar
+    and doas systemd-cryptsetup detach t5_luks_mar
+    and echo "Locked and safe to unplug"
+end
+
 # function rad-add-all-as-delegates
 #     set -l da_tempi (mktemp)
 #     # Get all hostname-based preferred seeds, which are in this case, all mine.
