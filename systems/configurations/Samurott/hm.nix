@@ -18,6 +18,7 @@
     winetricks
     libreoffice-stable
   ];
+  programs.niri.package = pkgs.niri;
   programs.niri.settings.outputs."Microstep MSI MP341CQ 0x00000316" = {
     variable-refresh-rate = "on-demand";
     mode = {
