@@ -178,3 +178,8 @@ end
 #
 #     rad id update (cat "$da_tempi") --description="Add the strawmelonjuice.- devices"
 # end
+
+if status is-interactive
+    set -gx GPG_TTY (tty)
+end
+
