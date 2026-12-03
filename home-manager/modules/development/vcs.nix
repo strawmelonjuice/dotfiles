@@ -20,6 +20,7 @@ in
       };
       commit.gpgsign = true;
       core.excludesfile = "${config.home.homeDirectory}/.config/jj/ignore";
+      credential.helper = "store";
     };
   };
   programs.jujutsu = {
