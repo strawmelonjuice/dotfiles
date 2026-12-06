@@ -2742,10 +2742,11 @@
       force = true;
       text = ''
         [
-         "zen"
-         "ghostty"
-         "obsidian"
-         "element-desktop"
+        	"zen",
+        	"com.mitchellh.ghostty",
+        	"md.obsidian.Obsidian",
+        	"feishin",
+        	"Fluffychat",
         ]
       '';
     };
