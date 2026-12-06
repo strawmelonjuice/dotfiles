@@ -36,7 +36,6 @@
       gnome-console
       wl-mirror
       pavucontrol
-      btop
       wofi
       hyprlock
       libnotify
@@ -984,11 +983,6 @@
           color: @textcolor2;
         }
       '';
-    };
-
-    home.sessionVariables = {
-      SSH_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
-      GIT_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
     };
 
     xdg.portal = {

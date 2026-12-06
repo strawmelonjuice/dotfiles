@@ -96,16 +96,20 @@
       "x-scheme-handler/discord" = "vesktop.desktop";
     };
   };
+  home.sessionVariables = {
+    SSH_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+    GIT_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
-  home.sessionVariables.TERMINAL = "ghostty";
-  home.sessionVariables.EDITOR = "nvim";
-  home.sessionVariables.PASSWORD_STORE_TYPE = "basic";
+    TERMINAL = "ghostty";
+    EDITOR = "nvim";
+    PASSWORD_STORE_TYPE = "basic";
 
-  home.sessionVariables.BACKGROUND_LIGHT = "${config.home.homeDirectory}/.local/share/wallpapers/aesthetic-wallpapers/images/chill.gif";
-  home.sessionVariables.BACKGROUND_DARK = "${config.home.homeDirectory}/.local/share/wallpapers/aesthetic-wallpapers/images/retro_city.gif";
-  home.sessionVariables.TERM_THEME_LIGHT = "rose_pine_dawn";
-  home.sessionVariables.TERM_THEME_DARK = "tokyo_night_enhanced";
-  home.sessionVariables.PREFERRED_MONO_FONT = "Maple Mono NF";
+    BACKGROUND_LIGHT = "${config.home.homeDirectory}/.local/share/wallpapers/aesthetic-wallpapers/images/chill.gif";
+    BACKGROUND_DARK = "${config.home.homeDirectory}/.local/share/wallpapers/aesthetic-wallpapers/images/retro_city.gif";
+    TERM_THEME_LIGHT = "rose_pine_dawn";
+    TERM_THEME_DARK = "tokyo_night_enhanced";
+    PREFERRED_MONO_FONT = "Maple Mono NF";
+  };
 
   services.kdeconnect.enable = true;
   services.nextcloud-client.enable = true;
