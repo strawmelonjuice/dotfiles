@@ -102,7 +102,8 @@
     };
     xdg.configFile."cosmic/com.system76.CosmicPanel.Panel/v1/autohide" = {
       force = true;
-      text = "None";
+      # Recorded: None, OnOverlap
+      text = "OnOverlap";
     };
     xdg.configFile."cosmic/com.system76.CosmicPanel.Panel/v1/size_center" = {
       force = true;
