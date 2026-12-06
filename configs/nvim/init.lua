@@ -48,6 +48,10 @@ now(function()
 		vim.o.background = "dark"
 		vim.cmd.colorscheme(colourscheme_dark)
 	end, { desc = "Switch to dark mode theme (" .. colourscheme_dark .. ")" })
+
+	add("https://github.com/MunifTanjim/nui.nvim")
+	add("https://github.com/julienvincent/hunk.nvim")
+	require("hunk").setup()
 end)
 
 later(function()
@@ -143,6 +147,7 @@ later(function()
 	})
 
 	add("https://github.com/wakatime/vim-wakatime")
+
 	add("https://github.com/vyfor/cord.nvim")
 
 	require("config.autocmds")

@@ -10,6 +10,11 @@ let
 
 in
 {
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options.navigate = true;
+  };
   programs.git = {
     enable = true;
     settings = {
@@ -53,13 +58,19 @@ in
         sign-on-push = true;
       };
       ui = {
+        # diff-formatter = [
+        #   "difft"
+        #   "--color=always"
+        #   "$left"
+        #   "$right"
+        # ];
         diff-formatter = [
-          "difft"
-          "--color=always"
+          "delta"
+          "--color-only"
           "$left"
           "$right"
         ];
-
+        diff-editor = "hunk.nvim";
         # editor = "${config.programs.helix.package}/bin/hx";
         editor = "${pkgs.neovim}/bin/nvim";
 
@@ -73,7 +84,13 @@ in
           "--summary"
         ];
         show-cryptographic-signatures = true;
-
+      };
+      merge-tools."hunk.nvim" = {
+        program = "nvim";
+        edit-args = [
+          "-c"
+          "HunkDiffEditor $left $right $output"
+        ];
       };
       revset-aliases = {
         "trunk()" = ''
@@ -270,5 +287,6 @@ in
     lazygit
     git
     difftastic
+    delta
   ];
 }
