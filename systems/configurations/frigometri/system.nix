@@ -1,12 +1,25 @@
 {
   config,
+  inputs,
   modulesPath,
   pkgs,
   lib,
   ...
 }:
 {
-  imports = [ (modulesPath + "/virtualisation/proxmox-lxc.nix") ];
+  imports = [
+    (modulesPath + "/virtualisation/proxmox-lxc.nix")
+    (inputs.nixpkgs-sharkey.outPath + "/nixos/modules/services/web-apps/sharkey.nix")
+    # Retain the current nixpkgs compatibility checks except for the removal
+    # marker for the one module imported above.
+    (import (modulesPath + "/rename.nix") {
+      lib = lib // {
+        mkRemovedOptionModule = path: message:
+          if path == [ "services" "sharkey" ] then { } else lib.mkRemovedOptionModule path message;
+      };
+    })
+  ];
+  disabledModules = [ "rename.nix" ];
   nixpkgs.config.permittedInsecurePackages = [
     "pnpm-10.34.0"
   ];
@@ -144,6 +157,12 @@
   };
   services.sharkey = {
     enable = true;
+    package =
+      (import inputs.nixpkgs-sharkey {
+        system = pkgs.stdenv.hostPlatform.system;
+        # Carry over Frigometri's existing exception for Sharkey's build tool.
+        config.permittedInsecurePackages = [ "pnpm-10.34.0" ];
+      }).sharkey;
     settings = {
       url = "https://sharkey.mar.ollie.earth/";
       port = 39933;

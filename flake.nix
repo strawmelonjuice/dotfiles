@@ -2,6 +2,8 @@
   description = "Mar's dotfiles for nix :3";
 
   inputs = {
+    # Temporary compatibility pin for Frigometri’s Sharkey module and package.
+    nixpkgs-sharkey.url = "github:NixOS/nixpkgs/1c89083e451e891152365b799595cf7790a43325";
     nixpkgs-2605 = {
       url = "github:nixos/nixpkgs/nixos-26.05";
     };

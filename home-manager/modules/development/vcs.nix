@@ -55,8 +55,9 @@ in
       git = {
         private-commits = "description(glob:'wip:*') | description(glob:'private:*')";
         write-change-id-header = true;
-        sign-on-push = true;
+        object-hash = "sha256";
       };
+      revsets.git-sign-on-push = "~signed() & mine()";
       ui = {
         # diff-formatter = [
         #   "difft"
@@ -122,6 +123,7 @@ in
            		)'';
       };
       revsets.bookmark-advance-to = "coalesce(@ & ~empty(), @-)";
+      templates.git_push_bookmark = ''"strawmelonjuice/push-" ++ change_id.short()'';
       template-aliases.default_commit_description = ''
         	concat(
         		"feat:|fix:|refactor:|style:|test:|docs:|build:|perf:|chore:|test:|ops: [what?]",
