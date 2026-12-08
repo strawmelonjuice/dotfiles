@@ -77,13 +77,7 @@ in
 
         streampager.wrapping = "none";
         movement.edit = true;
-        default-command = [
-          "log"
-          "--template"
-          "builtin_log_oneline"
-          "--reversed"
-          "--summary"
-        ];
+        default-command = [ "status" ];
         show-cryptographic-signatures = true;
       };
       merge-tools."hunk.nvim" = {
