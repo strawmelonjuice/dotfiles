@@ -26,6 +26,12 @@
 
   time.timeZone = "Europe/Amsterdam";
   boot = {
+    kernelPackages =
+      let
+        kernelPkgs = inputs.nixpkgs-cubchoo-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+        recipe = inputs.nixos-hardware-cubchoo-kernel.outPath + "/raspberry-pi/common/kernel.nix";
+      in
+      kernelPkgs.linuxPackagesFor (kernelPkgs.callPackage recipe { rpiVersion = 5; });
     supportedFilesystems = {
       ext4 = true;
       vfat = true;

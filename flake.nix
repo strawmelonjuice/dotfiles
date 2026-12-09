@@ -2,6 +2,12 @@
   description = "Mar's dotfiles for nix :3";
 
   inputs = {
+    # Update these together deliberately for Cubchoo's Raspberry Pi kernel.
+    nixpkgs-cubchoo-kernel.url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+    nixos-hardware-cubchoo-kernel = {
+      url = "github:NixOS/nixos-hardware/14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1";
+      flake = false; # Only the Pi kernel recipe; use the usual hardware modules below.
+    };
     # Temporary compatibility pin for Frigometri’s Sharkey module and package.
     nixpkgs-sharkey.url = "github:NixOS/nixpkgs/1c89083e451e891152365b799595cf7790a43325";
     nixpkgs-2605 = {
