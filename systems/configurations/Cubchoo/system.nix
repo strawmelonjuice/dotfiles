@@ -44,6 +44,16 @@
     };
     initrd.availableKernelModules.dw-hdmi = lib.mkForce false;
   };
+  # The sd-image module declares /boot/firmware as noauto, so the firmware
+  # activation script skipped it and config.txt never received dtparam changes.
+  # Mount it at boot so hardware.raspberry-pi.firmware can stage the generated
+  # config.txt (fan hysteresis) and U-Boot/DTB files.
+  fileSystems."/boot/firmware".options = lib.mkForce [
+    "nofail"
+    "fmask=0077"
+    "dmask=0077"
+  ];
+
   hardware.raspberry-pi = {
     firmware = {
       enable = true;
