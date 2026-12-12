@@ -296,14 +296,20 @@ format = '[via $symbol$state( \($name\))]($style)'
 style = "bg:#e7d1ff fg:#00008b"
 
 [custom.vcs_status]
-detect_folders = [".git", ".jj"]
+when = true
 description = "Show git or jj status, styled the same"
 shell = ["bash", "--noprofile"]
 command = '''
-if [ "$GIT_DIR" == "" ]; then
+# Use the nearest workspace marker so nested Git repos keep their own prompt.
+dir=$PWD
+while [[ $dir != / && ! -e $dir/.git && ! -d $dir/.jj ]]; do
+    dir=${dir%/*}
+    dir=${dir:-/}
+done
+if [[ ! -d $dir/.jj ]] || ! command -v jj >/dev/null 2>&1; then
     starship module git_status
 else
-jj log --revisions @ --no-graph --ignore-working-copy --color never --limit 1 --template '
+    jj log --revisions @ --no-graph --ignore-working-copy --color never --limit 1 --template '
 separate(" ",
     change_id.shortest(1),
     bookmarks,
@@ -320,7 +326,7 @@ separate(" ",
     "(no description set)",
     ) ++ raw_escape_sequence(""),
 )
-'
+' 2>/dev/null
 fi
 '''
 
@@ -329,16 +335,22 @@ style = "bg:#FCA17D fg:#2A4D69"
 
 [custom.vcs_branch]
 description = "Show git or jj branch, styled the same"
-shell = ["bash", "-noprofile"]
+shell = ["bash", "--noprofile"]
 command = '''
-if [ "$GIT_DIR" == "" ]; then
+# Use the nearest workspace marker so nested Git repos keep their own prompt.
+dir=$PWD
+while [[ $dir != / && ! -e $dir/.git && ! -d $dir/.jj ]]; do
+    dir=${dir%/*}
+    dir=${dir:-/}
+done
+if [[ ! -d $dir/.jj ]] || ! command -v jj >/dev/null 2>&1; then
     starship module git_branch
 else
-    # JJ bookmark should show up here but idk how to yet.
-    echo "jj"
+    jj log --revisions 'heads(::@ & bookmarks())' --no-graph --ignore-working-copy --color never \
+        --template 'local_bookmarks.map(|bookmark| bookmark.name()).join(" ") ++ "\n"' 2>/dev/null
 fi
 '''
-detect_folders = [".git", ".jj"]
+when = true
 format = '[$symbol($output )]($style)'
 symbol = ""
 style = "bg:#FCA17D fg:#2A4D69"

@@ -32,7 +32,9 @@
   };
 
   services = {
-    radicle = {
+    radicle = let
+      puppyvcs = import ../../../other/radicle-puppyvcs.nix;
+    in {
       # checkConfig = false;
       enable = true;
 
@@ -92,6 +94,7 @@
         web = {
           description = "The fruitiest Radicle node";
           pinned.repositories = [
+            puppyvcs.rid # PuppyVCS
             # Which repositories to pin
             "rad:z3KozhW4C7ykQoe65DX8yUUGEHcdA" # Lumina
             "rad:z3tXbjDQGe7hWmCzmTMQWCPDtJhdP" # Homepage
@@ -382,7 +385,16 @@
 
     };
   };
-  systemd.services.radicle-node = {
+  systemd.services.radicle-node = let
+    puppyvcs = import ../../../other/radicle-puppyvcs.nix;
+    rad = "${pkgs.radicle-node}/bin/rad";
+  in {
+    # Follow and seed update the local policy store, not the config.json.
+    preStart = lib.mkAfter ''
+      ${rad} follow ${puppyvcs.follows.puppy} --alias puppy
+      ${rad} follow ${puppyvcs.follows.wren} --alias wren
+      ${rad} seed ${puppyvcs.rid} --scope followed --no-fetch
+    '';
     path = [ pkgs.openssh ];
     wantedBy = lib.mkForce [ ];
     confinement.enable = lib.mkForce false;

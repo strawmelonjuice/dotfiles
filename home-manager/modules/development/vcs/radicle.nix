@@ -6,6 +6,9 @@
   ...
 }:
 
+let
+  puppyvcs = import ../../../../other/radicle-puppyvcs.nix;
+in
 {
   # home.file.".radicle/keys/radicle".source =
   #   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.ssh/id_ed25519-radicle";
@@ -41,6 +44,9 @@
                	${pkgs.radicle-node}/bin/rad follow z6MktUaCwVFEbkaHwb8maW5FjPqfvTVpafgmSnxiN8y1NtU3
               	${pkgs.radicle-node}/bin/rad follow z6MkjEcgs2bLEYMQDDSrCjVxzcZens5D3vFz9AxhyHbSjSo9
               	${pkgs.radicle-node}/bin/rad follow z6MkozXoRQG2zosyFTGSmtxbxqj1y4sdBevhnsAQH6xbJQxz
+
+                ${pkgs.radicle-node}/bin/rad follow ${puppyvcs.follows.puppy} --alias puppy
+                ${pkgs.radicle-node}/bin/rad follow ${puppyvcs.follows.wren} --alias wren
 
         	${pkgs.radicle-node}/bin/rad node start --foreground
       '';
