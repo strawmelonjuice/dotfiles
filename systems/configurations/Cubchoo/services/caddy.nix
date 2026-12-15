@@ -55,6 +55,18 @@
           respond "did:plc:jgtfsmv25thfs4zmydtbccnn"
         }
 
+        handle_path /.well-known/matrix/server {
+          header Content-Type application/json
+          header Access-Control-Allow-Origin *
+          respond `{"m.server":"matrix.strawmelonjuice.nl:443"}`
+        }
+
+        handle_path /.well-known/matrix/client {
+          header Content-Type application/json
+          header Access-Control-Allow-Origin *
+          respond `{"m.homeserver":{"base_url":"https://matrix.strawmelonjuice.nl"}}`
+        }
+
         # un-anubised traffic
         reverse_proxy /svg/* http://localhost:7044
 
@@ -123,6 +135,8 @@
         serverAliases = [ "https://matrix.strawmelonjuice.com:8448" ];
         extraConfig = "reverse_proxy http://frigometri.taild5b3d4.ts.net:18008";
       };
+      # New matrix server (Continuwuity for strawmelonjuice.nl)
+      "matrix.strawmelonjuice.nl".extraConfig = "reverse_proxy 127.0.0.1:6167";
       # Public Google Fonts proxy
       "fonts.strawmelonjuice.nl" = {
         extraConfig = ''
