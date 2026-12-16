@@ -4,9 +4,17 @@
   ...
 }:
 let
-  gpgkey = "B278044AB3B50ADC0090FDC5D982294C0247929F";
   name = "MLC Bloeiman (Mar)";
   email = "strawmelonjuice@proton.me";
+
+  backend = "ssh";
+  behaviour = "own";
+  key =
+    if backend == "ssh" then
+      "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKYufw8vCkVohlLPvKxXTlSCcky5uNjV0nAmWXmwF7xNAAAAHHNzaDpzc2hfc3RyYXdtZWxvbmp1aWNlX3NpZ24= ssh:ssh_strawmelonjuice_sign"
+    else
+      # backend == "gpg"
+      "B278044AB3B50ADC0090FDC5D982294C0247929F";
 
 in
 {
@@ -21,7 +29,8 @@ in
       user = {
         inherit name;
         inherit email;
-        signingkey = gpgkey;
+        signingkey = key;
+        gpg.format = backend;
       };
       commit.gpgsign = true;
       core.excludesfile = "${config.home.homeDirectory}/.config/jj/ignore";
@@ -37,21 +46,10 @@ in
         inherit email;
       };
 
-      signing =
-
-        let
-          signing-backend = "gpg";
-        in
-        {
-          backend = signing-backend;
-          behaviour = "own";
-          key =
-            if signing-backend == "ssh" then
-              "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKYufw8vCkVohlLPvKxXTlSCcky5uNjV0nAmWXmwF7xNAAAAHHNzaDpzc2hfc3RyYXdtZWxvbmp1aWNlX3NpZ24= ssh:ssh_strawmelonjuice_sign"
-            else
-              gpgkey;
-          # gpg.key = gpgkey;
-        };
+      signing = {
+        inherit backend key;
+        behaviour = "own";
+      };
       git = {
         private-commits = "description(glob:'wip:*') | description(glob:'private:*')";
         write-change-id-header = true;
