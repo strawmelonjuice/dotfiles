@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   programs = {
@@ -16,12 +16,9 @@
         };
       };
     };
-    element-desktop = {
-      enable = true;
-    };
   };
   home.packages = with pkgs; [
-    fluffychat
+    inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
     telegram-desktop
     signal-desktop
   ];

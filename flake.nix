@@ -33,6 +33,7 @@
       url = "github:sodiboo/niri-flake";
     };
     rad-portable.url = "git+https://seed.strawmelonjuice.nl/z2nwKQD8V1bhozD9ZiZi8SGifbYmx.git";
+    sable.url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/latest";
     # ./home/modules/niri/noctalia.nix is not in use.
     # noctalia = {
     #   url = "github:noctalia-dev/noctalia-shell";
