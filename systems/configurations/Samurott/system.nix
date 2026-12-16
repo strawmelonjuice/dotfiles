@@ -14,7 +14,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/kde.nix
-    ../../modules/gpg-agent.nix
+    ../../modules/yubikey.nix
   ];
 
   # Use latest kernel.

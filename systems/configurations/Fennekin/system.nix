@@ -14,7 +14,7 @@
     ./hardware-configuration.nix
     ../../modules/gnome.nix
     ../../modules/niri.nix
-    ../../modules/gpg-agent.nix
+    ../../modules/yubikey.nix
     ../../modules/niri.nix
     ../../modules/cosmic.nix
   ];

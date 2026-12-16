@@ -9,7 +9,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/cosmic.nix
-    ../../modules/gpg-agent.nix
+    ../../modules/yubikey.nix
   ];
 
   # services.displayManager.defaultSession = "cosmic";

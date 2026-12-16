@@ -11,7 +11,6 @@
     ./metrics.nix
     "${inputs.nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
     inputs.nixos-hardware.nixosModules.raspberry-pi-5
-    ../../modules/gpg-agent.nix
   ];
 
   networking.hostName = "Cubchoo";
