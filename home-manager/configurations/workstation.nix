@@ -108,7 +108,7 @@
     BACKGROUND_DARK = "${config.home.homeDirectory}/.local/share/wallpapers/aesthetic-wallpapers/images/retro_city.gif";
     TERM_THEME_LIGHT = "rose_pine_dawn";
     TERM_THEME_DARK = "tokyo_night_enhanced";
-    PREFERRED_MONO_FONT = "Maple Mono NF";
+    PREFERRED_MONO_FONT = (import ../../other/fonts.nix).mono;
   };
 
   services.kdeconnect.enable = true;

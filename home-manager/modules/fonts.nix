@@ -1,6 +1,7 @@
 { pkgs, ... }:
 
 let
+  sharedFonts = import ../../other/fonts.nix;
   frankmoji = pkgs.stdenv.mkDerivation {
     pname = "frankmoji";
     version = "0.0.12-beta";
@@ -30,18 +31,14 @@ in
     emoji = [
       "FrankMojiBeta0012"
     ];
-    monospace = [
-      "Lilex Nerd Font Mono"
-      "Maple Mono NF"
-      "Hermit"
-    ];
+    monospace = [ sharedFonts.mono ] ++ sharedFonts.monoFallbacks;
   };
 
   home.packages = with pkgs; [
     frankmoji
     maple-mono.NF
     hermit
-    nerd-fonts.lilex
+    nerd-fonts._0xproto
     nerd-fonts.symbols-only
     font-awesome
   ];

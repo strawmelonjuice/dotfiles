@@ -37,7 +37,7 @@
         ];
       };
       "org/gnome/desktop/interface" = {
-        monospace-font-name = "Maple Mono NF 11";
+        monospace-font-name = "${(import ../../other/fonts.nix).mono} 11";
         accent-color = "green";
       };
       "org/gnome/desktop/wm/keybindings" = {

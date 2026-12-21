@@ -38,7 +38,7 @@
         config.font = wezterm.font_with_fallback({
           "${config.home.sessionVariables.PREFERRED_MONO_FONT}",
         	"Hermit",
-        	"Lilex",
+        	"Maple Mono NF",
         	"Lotion",
         })
         config.adjust_window_size_when_changing_font_size = false
