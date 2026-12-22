@@ -130,7 +130,7 @@
     "naersk": {
       "inputs": {
         "fenix": "fenix_2",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1792096940,
@@ -355,6 +355,20 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-unstable",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1752077645,
         "narHash": "sha256-HM791ZQtXV93xtCY+ZxG1REzhQenSQO020cu6rHtAPk=",
         "owner": "NixOS",
@@ -369,7 +383,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1794840529,
         "narHash": "sha256-i4bQ1+DYOg+08KQNJDtmhTlFnn1DYUMKGzVOfBt23mQ=",
@@ -382,7 +396,7 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
-    "nixpkgs_6": {
+    "nixpkgs_7": {
       "locked": {
         "lastModified": 1794537146,
         "narHash": "sha256-bTKSclXJAmo9qdxPedTBHUGr8awPr4BrbOoOutJsYIc=",
@@ -421,29 +435,27 @@
     "puppy-toetaps": {
       "inputs": {
         "fenix": "fenix",
-        "nixpkgs": [
-          "nixpkgs-2605"
-        ]
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1789807296,
-        "narHash": "sha256-0f0bgFgLJEm9T1a8nRVa64I4aAckkkDGhcnDSzAq2gQ=",
-        "ref": "refs/heads/mistress",
-        "rev": "af460c22980f6c276762aa9de36ca1fb0bd195d1",
-        "revCount": 2,
+        "lastModified": 1797973343,
+        "narHash": "sha256-/iNizqu5tybY2BffJlKL9kFizgymD8mBNaejYWzTQ/I=",
+        "ref": "mistress",
+        "rev": "9ad07c8e6858e84284e101e780a2a2889df74631",
+        "revCount": 56,
         "type": "git",
-        "url": "https://forge.strawmelonjuice.nl/lillianrose/citrine.git"
+        "url": "https://vcs.peoni.es/puppy/citrine.git"
       },
       "original": {
-        "rev": "af460c22980f6c276762aa9de36ca1fb0bd195d1",
+        "ref": "mistress",
         "type": "git",
-        "url": "https://forge.strawmelonjuice.nl/lillianrose/citrine.git"
+        "url": "https://vcs.peoni.es/puppy/citrine.git"
       }
     },
     "rad-portable": {
       "inputs": {
         "naersk": "naersk",
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_6",
         "utils": "utils"
       },
       "locked": {
@@ -536,7 +548,7 @@
     },
     "sable": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1794781020,

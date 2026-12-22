@@ -44,10 +44,9 @@
     #   url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
-    puppy-toetaps = {
-      url = "git+https://forge.strawmelonjuice.nl/lillianrose/citrine.git?rev=af460c22980f6c276762aa9de36ca1fb0bd195d1";
-      inputs.nixpkgs.follows = "nixpkgs-2605";
-    };
+    # No follows: with its own nixpkgs it's the same build as in cache.peoni.es, so it's
+    # downloaded and not compiled.
+    puppy-toetaps.url = "git+https://vcs.peoni.es/puppy/citrine.git?ref=mistress";
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -114,6 +113,9 @@
               "nix-command"
               "flakes"
             ];
+            # Finished builds of puppymusic
+            settings.substituters = [ "https://cache.peoni.es" ];
+            settings.trusted-public-keys = [ "cache.peoni.es-1:kJA/YaJo8a4Gszyk716t+Ud5VjpHFoKqqk7SPtSjrtM=" ];
             gc = {
               automatic = true;
               dates = "daily";
