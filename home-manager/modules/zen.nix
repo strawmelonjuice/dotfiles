@@ -43,6 +43,90 @@ let
     # ...
   ];
 
+  # Bookmarks in a folder on the toolbar, in this order.
+  bookmarkFolder =
+    folder:
+    map (bookmark: {
+      Title = bookmark.title;
+      URL = bookmark.url;
+      Placement = "toolbar";
+      Folder = folder;
+    });
+
+  quickstart = bookmarkFolder "start" [
+
+    {
+      title = "self";
+      url = "https://strawmelonjuice.nl/";
+    }
+    {
+      title = "forgejo";
+      url = "https://forge.strawmelonjuice.nl/";
+    }
+
+    {
+      title = "github";
+      url = "https://github.com/";
+    }
+    {
+      title = "tangle";
+      url = "https://tangled.org/";
+    }
+  ];
+  fontysBookmarks = bookmarkFolder "fontys" [
+    {
+      title = "canvas";
+      url = "https://fontysict.instructure.com/";
+    }
+    {
+      title = "mail";
+      url = "https://outlook.cloud.microsoft/mail/";
+    }
+    {
+      title = "duo";
+      url = "https://mijn.duo.nl/";
+    }
+  ];
+
+  puppyBookmarks = bookmarkFolder "puppy" [
+    {
+      title = "puppyvcs";
+      url = "https://vcs.peoni.es/";
+    }
+    {
+      title = "puppyhealth";
+      url = "https://health.peoni.es/";
+    }
+    {
+      title = "puppyfinance";
+      url = "https://finance.peoni.es/";
+    }
+    {
+      title = "PuppyID";
+      url = "https://id.peoni.es/";
+    }
+    {
+      title = "outline (notes)";
+      url = "https://docs.peoni.es/";
+    }
+    {
+      title = "grafana";
+      url = "https://grafana.peoni.es/";
+    }
+    {
+      title = "ada";
+      url = "https://ada.peoni.es/";
+    }
+    {
+      title = "puppy pds";
+      url = "https://pds.peoni.es/";
+    }
+    {
+      title = "ada's workbench";
+      url = "https://ada-workbench.peoni.es/";
+    }
+  ];
+
 in
 {
   home.packages = [
@@ -58,6 +142,7 @@ in
         extraPolicies = {
           DisableTelemetry = true;
           ExtensionSettings = builtins.listToAttrs extensions;
+          Bookmarks = quickstart ++ puppyBookmarks ++ fontysBookmarks;
 
           SearchEngines = {
             Default = "ddgnoai";
