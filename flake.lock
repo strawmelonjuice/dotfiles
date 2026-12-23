@@ -130,7 +130,7 @@
     "naersk": {
       "inputs": {
         "fenix": "fenix_2",
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1792096940,
@@ -369,6 +369,22 @@
     },
     "nixpkgs_5": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
         "lastModified": 1752077645,
         "narHash": "sha256-HM791ZQtXV93xtCY+ZxG1REzhQenSQO020cu6rHtAPk=",
         "owner": "NixOS",
@@ -383,7 +399,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_6": {
+    "nixpkgs_7": {
       "locked": {
         "lastModified": 1794840529,
         "narHash": "sha256-i4bQ1+DYOg+08KQNJDtmhTlFnn1DYUMKGzVOfBt23mQ=",
@@ -396,7 +412,7 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
-    "nixpkgs_7": {
+    "nixpkgs_8": {
       "locked": {
         "lastModified": 1794537146,
         "narHash": "sha256-bTKSclXJAmo9qdxPedTBHUGr8awPr4BrbOoOutJsYIc=",
@@ -452,10 +468,29 @@
         "url": "https://vcs.peoni.es/puppy/citrine.git"
       }
     },
+    "puppyvanity": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1798053942,
+        "narHash": "sha256-Ga5OdlBpL+g/ZyS5X8lEy9yIk5gq9YJ/tRmVePHCL8I=",
+        "ref": "mistress",
+        "rev": "8a735b01ff94c848c7b37588e0c4dce0b9c98f78",
+        "revCount": 14,
+        "type": "git",
+        "url": "https://vcs.peoni.es/puppy/puppyvanity.git"
+      },
+      "original": {
+        "ref": "mistress",
+        "type": "git",
+        "url": "https://vcs.peoni.es/puppy/puppyvanity.git"
+      }
+    },
     "rad-portable": {
       "inputs": {
         "naersk": "naersk",
-        "nixpkgs": "nixpkgs_6",
+        "nixpkgs": "nixpkgs_7",
         "utils": "utils"
       },
       "locked": {
@@ -486,6 +521,7 @@
         "nixpkgs-sharkey": "nixpkgs-sharkey",
         "plasma-manager": "plasma-manager",
         "puppy-toetaps": "puppy-toetaps",
+        "puppyvanity": "puppyvanity",
         "rad-portable": "rad-portable",
         "sable": "sable",
         "zen-browser": "zen-browser"
@@ -548,7 +584,7 @@
     },
     "sable": {
       "inputs": {
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_8"
       },
       "locked": {
         "lastModified": 1794781020,

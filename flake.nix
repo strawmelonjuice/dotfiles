@@ -52,6 +52,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     direnv-instant.url = "github:Mic92/direnv-instant";
+    # No follows here either, so it's downloaded from cache.peoni.es.
+    puppyvanity.url = "git+https://vcs.peoni.es/puppy/puppyvanity.git?ref=mistress";
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -135,6 +137,7 @@
               restic
 
               btop
+              inputs.puppyvanity.packages.${pkgs.stdenv.hostPlatform.system}.default
             ];
             shellInit = ''
               export GPG_TTY=$(tty)
