@@ -438,11 +438,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797973343,
-        "narHash": "sha256-/iNizqu5tybY2BffJlKL9kFizgymD8mBNaejYWzTQ/I=",
+        "lastModified": 1798010858,
+        "narHash": "sha256-NMWGkTod3pctbvFcVGksYzOeDbu5UPXKPaLyoj+r0UI=",
         "ref": "mistress",
-        "rev": "9ad07c8e6858e84284e101e780a2a2889df74631",
-        "revCount": 56,
+        "rev": "aefcf5fddb03536bf36b22895843781e42cf496a",
+        "revCount": 115,
         "type": "git",
         "url": "https://vcs.peoni.es/puppy/citrine.git"
       },
