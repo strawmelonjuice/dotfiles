@@ -29,7 +29,7 @@ in
       user = {
         inherit name;
         inherit email;
-        signingkey = key;
+        signingkey = "/home/mar/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_sign.pub";
         gpg.format = backend;
       };
       commit.gpgsign = true;
@@ -47,8 +47,7 @@ in
       };
 
       signing = {
-        inherit backend key;
-        behaviour = "own";
+        inherit backend key behaviour;
       };
       git = {
         private-commits = "description(glob:'wip:*') | description(glob:'private:*')";
