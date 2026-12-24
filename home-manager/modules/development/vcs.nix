@@ -29,9 +29,9 @@ in
       user = {
         inherit name;
         inherit email;
-        signingkey = "/home/mar/.ssh/id_ed25519_sk_rk_ssh_strawmelonjuice_sign.pub";
-        gpg.format = backend;
+        signingkey = builtins.toFile "ssh_strawmelonjuice_sign.pub" key;
       };
+      gpg.format = backend;
       commit.gpgsign = true;
       core.excludesfile = "${config.home.homeDirectory}/.config/jj/ignore";
       credential.helper = "store";
