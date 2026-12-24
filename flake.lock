@@ -468,6 +468,26 @@
         "url": "https://vcs.peoni.es/puppy/citrine.git"
       }
     },
+    "puppyherd": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797952472,
+        "narHash": "sha256-fbD611eKdJfe8SsR/4BwKt3Tma1kk1nfExeyVyHy99w=",
+        "ref": "refs/heads/mistress",
+        "rev": "9f22eb73f405f8af58de1db575350d288ea9f07a",
+        "revCount": 37,
+        "type": "git",
+        "url": "https://vcs.peoni.es/puppy/puppyherd.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://vcs.peoni.es/puppy/puppyherd.git"
+      }
+    },
     "puppyvanity": {
       "inputs": {
         "nixpkgs": "nixpkgs_5"
@@ -521,6 +541,7 @@
         "nixpkgs-sharkey": "nixpkgs-sharkey",
         "plasma-manager": "plasma-manager",
         "puppy-toetaps": "puppy-toetaps",
+        "puppyherd": "puppyherd",
         "puppyvanity": "puppyvanity",
         "rad-portable": "rad-portable",
         "sable": "sable",
