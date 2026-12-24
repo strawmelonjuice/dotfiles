@@ -10,6 +10,7 @@
     ./services/radicle-proxy.nix
     ./services/caddy.nix
     ./services/continuwuity.nix
+    inputs.puppyherd.nixosModules.default
     "${
       fetchTarball {
         url = "https://github.com/onny/nixos-nextcloud-testumgebung/archive/fa6f062830b4bc3cedb9694c1dbf01d5fdf775ac.tar.gz";
@@ -104,16 +105,32 @@
         };
       };
     };
+    puppyherd = {
+      enable = true;
+      listenAddr = "127.0.0.1:17044";
+      hosts = [
+        {
+          id = "my-site";
+          authorities = [ "strawmelonjuice.nl" ];
+          upstream = "127.0.0.1:7044";
+          admission_mode = "shadow";
+          egress_mode = "shadow";
+          hard_concurrency = 64;
+          safe_origin_concurrency = 48;
+          constrained_read_pool = 12;
+          latency_target_ms = 250.0;
+          expensive_cost_threshold_ms = 400.0;
+          sustainable_egress_bytes_per_sec = 52428800;
+          egress_burst_bytes = 4194304;
+          retry_after_secs = 5;
+          upstream_connect_timeout_ms = 5000;
+          upstream_read_timeout_ms = 30000;
+          upstream_write_timeout_ms = 30000;
+        }
+      ];
+    };
     anubis = {
       instances = {
-        "my-site" = {
-          enable = true;
-          settings = {
-            TARGET = "http://localhost:7044";
-            BIND = ":17044";
-            BIND_NETWORK = "tcp";
-          };
-        };
         "forgejo" = {
           enable = true;
           settings = {

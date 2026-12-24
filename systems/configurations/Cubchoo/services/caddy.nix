@@ -67,10 +67,10 @@
           respond `{"m.homeserver":{"base_url":"https://matrix.strawmelonjuice.nl"}}`
         }
 
-        # un-anubised traffic
+        # un-herded traffic
         reverse_proxy /svg/* http://localhost:7044
 
-        # proxy through anubis
+        # proxy through puppyherd
         reverse_proxy localhost:17044 {
           header_up X-Forwarded-For {client_ip}
           header_up X-Real-IP {remote_host}

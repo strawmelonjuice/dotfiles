@@ -54,6 +54,10 @@
     direnv-instant.url = "github:Mic92/direnv-instant";
     # No follows here either, so it's downloaded from cache.peoni.es.
     puppyvanity.url = "git+https://vcs.peoni.es/puppy/puppyvanity.git?ref=mistress";
+    puppyherd = {
+      url = "git+https://vcs.peoni.es/puppy/puppyherd.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
