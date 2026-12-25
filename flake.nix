@@ -165,10 +165,14 @@
               isNormalUser = true;
               description = "MLC Bloeiman";
               openssh.authorizedKeys.keys = [
+                # Yubikeys
                 "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJcIWHOpK3xwuCkqhqw+sTh++lVF2xLa4szixk81TWYRAAAAHHNzaDpzc2hfc3RyYXdtZWxvbmp1aWNlX21haW4= ssh:ssh_strawmelonjuice_main"
                 "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJkLyzUpgECLzHslD8Bj0pSM9Mkqq7xam6c9XswlEmicAAAAIXNzaDpzc2hfc3RyYXdtZWxvbmp1aWNlX2JhY2t1cF8xRA== ssh:ssh_strawmelonjuice_backup_1D"
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN00S7BhcmuvXgGrzIv2dLXGwMxVGL6y164oVAlNIDMf"
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAyau8tCGMY2+JdzcGw3gav5Ioh59RVBMG22B1z8jn2K"
+
+                # New device keys (December 2026)
+                "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAMarOv9oH3HoGNjinZp3dMT1wIMXj+Ub6hU1qZTV32Z+cPIzfruHBDnt7lV56HU5qQY+U0zYI32fy+N50pLGNEfg3CKyN/eN8YnC8hCEgvcur1pzthtw1gDuHctix6sSXOJN/igdKJKeKBXkpuc3CSkAM3fTESB+76L+wffz4FV3q7+UOnT834w1H/pE/+5Tb1rvi+uRR5YYtaX2b9ehLunhPWBj48TjMMLW/79tk/3ZFJ6i0O5aKOzsYpRYyXrZ4n5hoOMFdcQq9o5hvXy1eMdqybNs7DPnLaA+O3A8uPX+4rC2baI2D81B5Vf2ZHPxgqmZbsqif1VeFM9EPzMaKQjIiAoTq3HrrLpzkla7jKn+f+b5pHuxAgtsSJ9vUoAmLJxqwVN6pfR7yM/dbOpgthV65815rzw5GuvguJpG2vSMcU3DT+emFlPuYPGXSOoLvT8qZGX/MmZwnBLxHp8ETThYbxV1otlxWXfiwfiKfZJyyoKxmX9tT2xgQnWEr3lm+lrZ5qNTg12O04NI673maDg/wX+ApeED0P13dcCV0ugbxOQhP6rwogwG4qdgwdK6g7gVC0NTAFRdR7rgwuzaRyl4MR4slk4VUxps8K/Nuzdy7pDI4FPYFEV+9Z2h+DRLH/T6fqCErtfQj/lpAJG/U6eXPH3ZQlMpHWuJQN3PT8jkiRHSRdqYK7uMm1DzHhvwnYGGOAGRbZWeppf6porvDvoy+2TQVjBYwZKDRJJTX9MtsDs+AswvN2C8oQe1pQTl9KGY/DT3bTG+jNRvsk06f4KFaJ9jcMErprWKT8LqGtL/AivwgUtTHx93T+ttGQuoVUV1bM2+wygeyGa4Yketat5oUulaWSAEKamsfD81ih5wCywNjvn/ZcnUfUz1JUN3d5r4mORWpimS90G89M1Lj2QhxC1NC9NUYnKdOsi8bVgHC4zN8q4aMn0cCeghPSjRPswu9UjSv1nog0/amTUfF+KZM/UbB+SMJYoL5r3KYNDhsCIOjUe7k9VkbhbgjeIHYFSjTZMtv/qlQ0IvGIogtmbls9dCrLCMNK5SqGkXJuKs1kQNHYXWQdUYgFdvx7VgkDm8giOgf5Jm6rYh2iju5NsPnP8QZTYXQvcMBJaJ/BQwLS8Vi3zhWnufZNwb2nybm481dJDy7/F+AjqA1k3e3YwtRjP9NmB3isxAneQBQUDXFBUmy+tUNXqc7Y2oH/h3ZVLxxWTJNsDJxrR5S0e/1r5UaMzPVWG82Xf5cUItfbK8azow088WNtUj9rB3B6LmKKrRLjnHcIPFZdvJXy0yWy/Yx4WWHbubZlL6pb4lu3VfkQdcrd7L6nVJ563nEPf1CBVor/e8Ai1sdbwMsSOCWlzdifkuRVM9ydfyDDdqGLBDom0giuP4DhCgrVe4YNIm828IHVrCqfc1VwuDOa6xn0ysmQvXu8Wf0tiXe3OsAxvFPz+9gG6sv1/I90KEE1PYLGwXjTiMkhxjoddOf/uLcsTS9LHMjWhggqyHg3ElUT0hK6PSBwbrdaa+ODQp6zKCU6koFs4UK5HbQkRvzkc7KTKahnOoYn/tikes5sq5+6Ms6MpI2+rRnnKOU5mgpDBvBKTNpT34/yPTGoaaGOvB/Tb5xG6C0nvscCrjgtnA6pB94456QjBCR9pyDmgu3Xbg7eIBA7+xzLRaVgdzXXCG5bs3MOwQXiUes79ttI8116rm4Nlwh3ejo7YJaGP4/xK1Lrc3qfrBpv7m/yPdhqa0tl80PcpI+v1nslSeyd9VHvlD0LXil7NB/EcC5qwv/kgTl Samurott device key"
+
+                # Older backup key, just in case
                 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAoQBb5B3iDgdRb+rFwK1t3C6nDW9JTpDGvATnxdTVXZ Backup server management key"
               ];
               shell = pkgs.fish;
