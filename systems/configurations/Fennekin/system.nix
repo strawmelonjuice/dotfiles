@@ -15,6 +15,7 @@
     ../../modules/gnome.nix
     ../../modules/niri.nix
     ../../modules/yubikey.nix
+    ../../modules/t5-unlock.nix
     ../../modules/niri.nix
     ../../modules/cosmic.nix
   ];

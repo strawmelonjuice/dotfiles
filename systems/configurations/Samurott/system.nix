@@ -15,6 +15,7 @@
     ./hardware-configuration.nix
     ../../modules/kde.nix
     ../../modules/yubikey.nix
+    ../../modules/t5-unlock.nix
   ];
 
   # Use latest kernel.

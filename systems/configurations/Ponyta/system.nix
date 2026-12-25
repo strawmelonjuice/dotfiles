@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ../../modules/cosmic.nix
     ../../modules/yubikey.nix
+    ../../modules/t5-unlock.nix
   ];
 
   # services.displayManager.defaultSession = "cosmic";
