@@ -75,7 +75,7 @@
       nixpkgsConfig = {
         permittedInsecurePackages = [
           # I don't have private repositories
-          "radicle-node-1.10.3"
+          "radicle-node-1.11.0"
         ];
         allowUnfree = true;
       };
