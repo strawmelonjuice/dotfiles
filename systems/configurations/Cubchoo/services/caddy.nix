@@ -30,7 +30,7 @@
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = [ "github.com/mholt/caddy-l4@v0.1.2" ];
-      hash = "sha256-jUZYbF7nlQyZIh2w1RJvobm4ie2ChqmfnWipOlYcTJ4=";
+      hash = "sha256-6yF+Aj159pzPcEu1H3dM+qiiMxaIBxNYymloDoKWB1s=";
     };
     globalConfig = ''
       servers {
