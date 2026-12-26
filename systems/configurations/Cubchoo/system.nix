@@ -9,6 +9,8 @@
   imports = [
     ./services.nix
     ./metrics.nix
+    ./wren.nix
+    ../../modules/garmadon-builder.nix
     "${inputs.nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
     inputs.nixos-hardware.nixosModules.raspberry-pi-5
   ];
