@@ -1,3 +1,13 @@
+# Has this repository not been fetched by _zap in the last hour?
+# Saying yes starts the next hour, also when the fetch fails.
+function _zap_fetch_due
+    set -l stamps ~/.cache/zap
+    set -l stamp $stamps/(string escape --style=var $PWD)
+    set -l age (path mtime --relative $stamp)
+    test -n "$age"; and test $age -lt 3600; and return 1
+    mkdir -p $stamps; and touch $stamp
+end
+
 # Function: zap
 function _zap
     if test -d .jj -o -d .git
@@ -14,15 +24,12 @@ function _zap
 
         echo "📂 Opened $repo_type repository: "(pwd)
 
-        if type -q rad
-            # rad sync
-	    git fetch rad
-        end
-
-        if test -d .git
-            git fetch --all
-        else
-            jj git fetch --tracked --all-remotes
+        if _zap_fetch_due
+            if test -d .git
+                git fetch --all --quiet 2>/dev/null
+            else
+                jj git fetch --tracked --all-remotes 2>/dev/null
+            end
         end
 
         kc
